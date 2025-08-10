@@ -9,7 +9,6 @@ import bodyParser from 'body-parser';
 import NodeCache from 'node-cache';
 
 import buildSchema from './utils/buildSchema';
-import getUser from './utils/getUser';
 
 import createDataLoaders from '../dataloaders/createDataLoaders';
 
@@ -23,8 +22,6 @@ const corsOptions = {
   origin: function (origin: string | undefined, callback: any) {
     // Allow requests with no origin (like mobile apps or curl requests)
     const allowedOrigins = [
-      'https://app.turtara.com',
-      'https://www.turtara.com',
       'http://localhost:3000', // React default dev port
       'http://localhost:5173', // Vite default dev port
       'http://127.0.0.1:5173', // Alternative localhost reference for Vite
@@ -77,13 +74,10 @@ async function init(): Promise<void> {
       bodyParser.json(),
       expressMiddleware(server, {
         context: async ({ req, res }) => {
-          const currentUser = null;
-
           return {
             req,
             res,
             models,
-            currentUser,
             cache,
             dataLoaders: createDataLoaders(models, undefined),
           };

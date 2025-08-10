@@ -12,7 +12,6 @@ export interface IContext {
   req: Request;
   res: Response;
   models: Models;
-  currentUser?: { _id: string } | null;
   cache: NodeCache;
   dataLoaders: IDataloaders;
 }
