@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "generate": "graphql-codegen && cp ./src/generated.ts ../server/src/generated.ts"
   },
-  "dependencies": {},
+  "dependencies": {
+    "graphql-request": "^7.1.0"
+  },
   "devDependencies": {
     "astro": "^4.16.0",
     "@astrojs/tailwind": "^5.1.0",
