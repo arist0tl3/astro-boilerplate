@@ -1,0 +1,8 @@
+mutation CollectEmail($email: String!) {
+  collectEmail(input: { email: $email }) {
+    success
+    error
+  }
+}
+
+
