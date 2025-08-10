@@ -9,22 +9,12 @@
       data-bwignore="true"
       data-dashlane="disabled"
     >
-      <input
-        type="email"
-        data-email-input
-        placeholder="you@example.com"
-        required
-        class="w-full rounded-md border px-4 py-3"
-        autocomplete="off"
-        data-1p-ignore
-        data-lpignore="true"
-        data-bwignore="true"
-        data-dashlane="disabled"
-      />
+      <email-capture-input data-email-input placeholder="you@example.com" required></email-capture-input>
       <button type="submit" class="rounded-md bg-black text-white px-4 py-3"> Join waitlist </button>
       <div data-message></div>
     </form>
   </div>
   <div id="contact"></div>
+  <script type="module" src="/src/scripts/emailInput.ts"></script>
   <script type="module" src="/src/scripts/emailCapture.ts"></script>
 </section>
