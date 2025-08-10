@@ -20,7 +20,7 @@ const submit = async (e: Event) => {
     const data = await client.request(CollectEmailDocument, { email });
     const result = data?.collectEmail;
     if (result?.success) {
-      messageEl.textContent = 'Thanks! You\'re on the list.';
+      messageEl.textContent = "Thanks! You're on the list.";
       messageEl.className = 'text-green-700 text-sm mt-2';
       form.reset();
     } else {
@@ -31,7 +31,7 @@ const submit = async (e: Event) => {
     messageEl.textContent = 'Network error. Please try again.';
     messageEl.className = 'text-red-600 text-sm mt-2';
   }
-}
+};
 ---
 
 <section id="cta-form" class="py-12 bg-gray-50">
@@ -43,7 +43,4 @@ const submit = async (e: Event) => {
     </form>
   </div>
   <div id="contact"></div>
-  
 </section>
-
-
