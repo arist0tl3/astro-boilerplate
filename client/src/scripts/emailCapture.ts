@@ -8,7 +8,7 @@ function setupEmailCapture() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const target = e.currentTarget as HTMLFormElement;
-    const emailInput = target.querySelector<HTMLInputElement>('input[name="email"]');
+    const emailInput = target.querySelector<HTMLInputElement>('[data-email-input]');
     const messageEl = target.querySelector<HTMLDivElement>('[data-message]');
     const email = (emailInput?.value || '').trim();
     if (!messageEl) return;
