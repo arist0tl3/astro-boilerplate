@@ -1,42 +1,8 @@
 ---
-import { GraphQLClient } from 'graphql-request';
-import { CollectEmailDocument } from '../generated';
-
-const submit = async (e: Event) => {
-  e.preventDefault();
-  const form = e.target as HTMLFormElement;
-  const email = (form.querySelector('input[name="email"]') as HTMLInputElement).value.trim();
-  const messageEl = form.querySelector('[data-message]') as HTMLDivElement;
-  messageEl.textContent = '';
-
-  if (!email) {
-    messageEl.textContent = 'Please enter an email.';
-    messageEl.className = 'text-red-600 text-sm mt-2';
-    return;
-  }
-
-  try {
-    const client = new GraphQLClient('http://localhost:4000');
-    const data = await client.request(CollectEmailDocument, { email });
-    const result = data?.collectEmail;
-    if (result?.success) {
-      messageEl.textContent = "Thanks! You're on the list.";
-      messageEl.className = 'text-green-700 text-sm mt-2';
-      form.reset();
-    } else {
-      messageEl.textContent = result?.error || 'Something went wrong.';
-      messageEl.className = 'text-red-600 text-sm mt-2';
-    }
-  } catch (err) {
-    messageEl.textContent = 'Network error. Please try again.';
-    messageEl.className = 'text-red-600 text-sm mt-2';
-  }
-};
----
 
 <section id="cta-form" class="py-12 bg-gray-50">
   <div class="mx-auto max-w-md px-4">
-    <form class="flex flex-col gap-3" on:submit={submit}>
+    <form class="flex flex-col gap-3" data-email-form>
       <input type="email" name="email" placeholder="you@example.com" required class="w-full rounded-md border px-4 py-3" />
       <button type="submit" class="rounded-md bg-black text-white px-4 py-3">Join waitlist</button>
       <div data-message></div>
@@ -44,3 +10,44 @@ const submit = async (e: Event) => {
   </div>
   <div id="contact"></div>
 </section>
+
+<script type="module">
+  import { GraphQLClient } from 'graphql-request';
+  import { CollectEmailDocument } from '../generated';
+
+  const form = document.querySelector('[data-email-form]');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const target = e.target;
+      const emailInput = target.querySelector('input[name="email"]');
+      const messageEl = target.querySelector('[data-message]');
+      const email = (emailInput?.value || '').trim();
+      if (!messageEl) return;
+      messageEl.textContent = '';
+
+      if (!email) {
+        messageEl.textContent = 'Please enter an email.';
+        messageEl.className = 'text-red-600 text-sm mt-2';
+        return;
+      }
+
+      try {
+        const client = new GraphQLClient('http://localhost:4000');
+        const data = await client.request(CollectEmailDocument, { email });
+        const result = data?.collectEmail;
+        if (result?.success) {
+          messageEl.textContent = "Thanks! You're on the list.";
+          messageEl.className = 'text-green-700 text-sm mt-2';
+          target.reset();
+        } else {
+          messageEl.textContent = result?.error || 'Something went wrong.';
+          messageEl.className = 'text-red-600 text-sm mt-2';
+        }
+      } catch (err) {
+        messageEl.textContent = 'Network error. Please try again.';
+        messageEl.className = 'text-red-600 text-sm mt-2';
+      }
+    });
+  }
+</script>
