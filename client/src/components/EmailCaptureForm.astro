@@ -9,44 +9,5 @@
     </form>
   </div>
   <div id="contact"></div>
-  <script type="module">
-  import { GraphQLClient } from 'graphql-request';
-  import { CollectEmailDocument } from '../generated';
-
-  const form = document.querySelector('[data-email-form]');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const target = e.target;
-      const emailInput = target.querySelector('input[name="email"]');
-      const messageEl = target.querySelector('[data-message]');
-      const email = (emailInput?.value || '').trim();
-      if (!messageEl) return;
-      messageEl.textContent = '';
-
-      if (!email) {
-        messageEl.textContent = 'Please enter an email.';
-        messageEl.className = 'text-red-600 text-sm mt-2';
-        return;
-      }
-
-      try {
-        const client = new GraphQLClient('http://localhost:4000');
-        const data = await client.request(CollectEmailDocument, { email });
-        const result = data?.collectEmail;
-        if (result?.success) {
-          messageEl.textContent = "Thanks! You're on the list.";
-          messageEl.className = 'text-green-700 text-sm mt-2';
-          target.reset();
-        } else {
-          messageEl.textContent = result?.error || 'Something went wrong.';
-          messageEl.className = 'text-red-600 text-sm mt-2';
-        }
-      } catch (err) {
-        messageEl.textContent = 'Network error. Please try again.';
-        messageEl.className = 'text-red-600 text-sm mt-2';
-      }
-    });
-  }
-  </script>
+  <script type="module" src="/src/scripts/emailCapture.ts"></script>
 </section>
