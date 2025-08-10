@@ -71,7 +71,7 @@ npm run dev
 
 ## Generating types
 
-When you've made changes to the GraphQL schema, you will want to make sure you also create/update the .graphql files in the client/graphql folder.
+When you've made changes to the GraphQL schema, you will want to make sure you also create/update the .graphql files in the `client/src/graphql` folder.
 
 Once the .graphql files match the typeDefs in the server, you can generate the types by running the following command:
 
@@ -80,10 +80,6 @@ cd client
 npm run generate
 ```
 
-This will generate a new `generated.ts` file and copy it to the server folder. In there you will find not only the types but also the hooks to use the queries and mutations.
+This will generate a new `generated.ts` file and copy it to the server folder. In there you will find types you can reuse on the server as needed.
 
-Example:
-
-```ts
-const { data, loading, error } = useCurrentUserQuery();
-```
+Client is now Astro-based, so React hooks are not generated.
