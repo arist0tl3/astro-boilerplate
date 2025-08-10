@@ -1,8 +1,7 @@
 import { gql } from 'graphql-tag';
 import { GraphQLDateTime } from 'graphql-scalars';
 
-import UserResolvers from '../models/User/resolvers';
-import UserTypeDefs from '../models/User/typeDefs';
+// Placeholder for future modules
 
 const ScalarResolvers = {
   DateTime: GraphQLDateTime,
@@ -17,10 +16,7 @@ const schema = [
     resolvers: ScalarResolvers,
     typeDefs: ScalarTypeDefs,
   },
-  {
-    resolvers: UserResolvers,
-    typeDefs: UserTypeDefs,
-  },
+  // Future feature modules will be added here
 ];
 
 export default schema;

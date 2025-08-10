@@ -1,7 +1,6 @@
 import { verifyAuthToken } from '../../models/AuthToken/model';
-import type { Models } from '../../models';
 
-async function getUser(authHeader: string, models: Models) {
+async function getUser(authHeader: string) {
   const token = authHeader?.replace('Bearer ', '');
 
   if (!token) {
@@ -10,12 +9,7 @@ async function getUser(authHeader: string, models: Models) {
 
   try {
     const userId = await verifyAuthToken(token);
-    if (!userId) {
-      return null;
-    }
-
-    const user = await models.User.findOne({ _id: userId });
-    return user;
+    return userId ? { _id: userId } : null;
   } catch (error) {
     throw new Error('Invalid token');
   }
