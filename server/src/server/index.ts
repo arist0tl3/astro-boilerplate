@@ -77,11 +77,7 @@ async function init(): Promise<void> {
       bodyParser.json(),
       expressMiddleware(server, {
         context: async ({ req, res }) => {
-          let currentUser;
-
-          if (req?.headers?.authorization?.includes('Bearer')) {
-            currentUser = await getUser(req?.headers?.authorization, models);
-          }
+          const currentUser = null;
 
           return {
             req,
@@ -89,7 +85,7 @@ async function init(): Promise<void> {
             models,
             currentUser,
             cache,
-            dataLoaders: createDataLoaders(models, currentUser?._id),
+            dataLoaders: createDataLoaders(models, undefined),
           };
         },
       }),

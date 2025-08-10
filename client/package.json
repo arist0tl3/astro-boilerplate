@@ -10,9 +10,7 @@
     "lint": "eslint .",
     "generate": "graphql-codegen && cp ./src/generated.ts ../server/src/generated.ts"
   },
-  "dependencies": {
-    "@apollo/client": "^3.13.5"
-  },
+  "dependencies": {},
   "devDependencies": {
     "astro": "^4.16.0",
     "@astrojs/tailwind": "^5.1.0",
@@ -22,7 +20,7 @@
     "@eslint/js": "^9.21.0",
     "@graphql-codegen/cli": "^5.0.2",
     "@graphql-codegen/typescript": "^4.0.6",
-    "@graphql-codegen/typescript-react-apollo": "^4.3.2",
+    
     "@graphql-codegen/typescript-resolvers": "^4.0.6",
     "eslint": "^9.21.0",
     "globals": "^15.15.0",
